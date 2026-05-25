@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'models/negocio.dart';
 
 void main() {
   runApp(const AquiTemApp());
@@ -19,6 +20,31 @@ class AquiTemApp extends StatelessWidget {
   }
 }
 
+final negocios = [
+  Negocio(
+    nome: "Papelaria Central",
+    descricao: "Impressões e papelaria.",
+    lat: -18.8514,
+    lng: -41.9498,
+    cor: Colors.red,
+  ),
+
+  Negocio(
+    nome: "Restaurante Sabor Mineiro",
+    descricao: "Comida mineira e marmitas.",
+    lat: -18.8600,
+    lng: -41.9400,
+    cor: Colors.blue,
+  ),
+
+  Negocio(
+    nome: "Tech Cell",
+    descricao: "Capinhas e acessórios.",
+    lat: -18.8700,
+    lng: -41.9450,
+    cor: Colors.orange,
+  ),
+];
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -42,102 +68,42 @@ class HomePage extends StatelessWidget {
   ),
 
   MarkerLayer(
-    markers: [
-      Marker(
-        point: LatLng(-18.8514, -41.9498),
-        width: 80,
-        height: 80,
-        child: GestureDetector(
-  onTap: () {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Papelaria Central'),
-        content: const Text(
-          'Impressões, papelaria e acessórios.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            child: const Text('Fechar'),
-          ),
-        ],
-      ),
-    );
-  },
-  child: const Icon(
-    Icons.location_on,
-    size: 40,
-    color: Colors.red,
-  ),
-),
-      ),
-       Marker(
-      point: LatLng(-18.8600, -41.9400),
-      width: 80,
-      height: 80,
-      child: GestureDetector(
-        onTap: () {
-          showDialog(
-            context: context,
-            builder: (context) => AlertDialog(
-              title: const Text('Restaurante Sabor Mineiro'),
-              content: const Text(
-                'Almoço, marmitas e comida mineira.',
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: const Text('Fechar'),
-                ),
-              ],
+    markers: negocios.map((negocio) {
+  return Marker(
+    point: LatLng(
+      negocio.lat,
+      negocio.lng,
+    ),
+    width: 80,
+    height: 80,
+    child: GestureDetector(
+      onTap: () {
+        showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(negocio.nome),
+            content: Text(
+              negocio.descricao,
             ),
-          );
-        },
-        child: const Icon(
-          Icons.location_on,
-          size: 40,
-          color: Colors.blue,
-        ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: const Text('Fechar'),
+              ),
+            ],
+          ),
+        );
+      },
+      child: Icon(
+        Icons.location_on,
+        size: 40,
+        color: negocio.cor,
       ),
     ),
-       Marker(
-      point: LatLng(-18.8700, -41.9600),
-      width: 80,
-      height: 80,
-      child: GestureDetector(
-        onTap: () {
-          showDialog(
-            context: context,
-            builder: (context) => AlertDialog(
-              title: const Text('Bar do Ronaldo'),
-              content: const Text(
-                'O melhor da comida de buteco',
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: const Text('Fechar'),
-                ),
-              ],
-            ),
-          );
-        },
-        child: const Icon(
-          Icons.location_on,
-          size: 40,
-          color: Colors.pink,
-        ),
-      ),
-    
-       ),
-    ],
+  );
+}).toList(),
   ),
 ],
       ),
